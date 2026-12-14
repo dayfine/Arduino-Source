@@ -227,8 +227,8 @@ By hand, after 01.03:
   one on the second tier). Roark (Geodude 12, Onix 12, Cranidos 14) beat Piplup Lv 10 and 14
   twice; the third try at Lv 14 with a fixed move choice won and Piplup reached 15. A whiteout
   costs some money and keeps experience, so losing and retrying is a cheap way to level.
-- **Battle loop on the Lab Console** (`~/BDSPLab/fight_lc.sh`, with a colour check for the
-  four battle buttons in `~/BDSPLab/battlemenu`): Battle, A, then the move; the move list
+- **Battle loop on the Lab Console** (a local lab script, `fight_lc.sh`, since deleted, with a
+  colour check for the four battle buttons): Battle, A, then the move; the move list
   needs ~2 s to open, or the Down presses are lost and Pound is used. A double battle needs a
   third A to pick the target. Move-learn prompts need "Keep old moves" (Down, A); B alone
   loops on them.
@@ -250,7 +250,7 @@ the shared navigation core. Half of today's failures were in the lab, not in the
 | Run | What happened | Rule / fix | Commit |
 |---|---|---|---|
 | r107 | Every program refused to start: "requires video feedback". The camera opened without error but delivered no frames. | Launch lab apps through LaunchServices (`open -n`), never by running the binary from a shell: the app then inherits the shell's (the Claude app's) camera permission, which has none. `stage_launch.sh` now checks for video before anything else. | lab scripts |
-| r107 | The MVP build stopped at run time on a missing template ("Unable to open file"). | The worktree's `Packages` linked to upstream's resource set (686 files); BDSP AutoStory needs `~/BDSPLab/packages` (1,467). The build copies `Resources` only when it is missing, so delete it after relinking. | r108 deployment |
+| r107 | The MVP build stopped at run time on a missing template ("Unable to open file"). | The worktree's `Packages` linked to upstream's resource set (686 files); BDSP AutoStory needs the full lab `Packages` checkout (1,467; a local folder, since deleted). The build copies `Resources` only when it is missing, so delete it after relinking. | r108 deployment |
 | r109 | Mom answered after 1 step; then entering Sandgem the check read the banner as "andgemltown" and failed. | A check tied to an exact OCR string is too narrow (section 2): the place was right. Match banner names loosely, with a test that a different town still fails. | pending |
 | r109a | The run never started: the Start click landed where the button was before the window grew to 1554×1488. `stage_run.sh` would then have clicked Start/Stop "to stop the wrong program" and started an unwatched run. | Never toggle Start/Stop blindly: stop only when the log says RUNNING. Better, don't click at all: the lab app gets a control folder (`LabControl/start`, `stop`, `state`). Clicks also take focus from the user's work. | `lab/control-folder` |
 
